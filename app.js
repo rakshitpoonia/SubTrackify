@@ -1,0 +1,53 @@
+// Essential imports
+import express from "express";
+import cookieParser from "cookie-parser"; // Cookie parsing middleware
+
+// Environment configuration
+import { PORT } from "./config/env.js";
+
+// Route imports
+import userRouter from "./routes/user.routes.js";
+import authRouter from "./routes/auth.routes.js";
+import subscriptionRouter from "./routes/subscription.routes.js";
+import workflowRouter from "./routes/workflow.routes.js";
+
+// Utility and middleware imports
+import connectToDatabase from "./database/mongodb.js";
+import errorMiddleware from "./middlewares/error.middleware.js";
+import arcjetMiddleware from "./middlewares/arcjet.middleware.js";
+
+// Initialize express application
+const app = express();
+
+// Middleware Setup
+app.use(express.json()); // Parse JSON request bodies
+app.use(express.urlencoded({ extended: false })); // Parse URL-encoded bodies
+app.use(cookieParser()); // Parse cookies
+
+// placed at top to protect all routes
+app.use(arcjetMiddleware); // Rate limiting and bot protection
+
+// Route Registration (API Endpoints)
+app.use("/api/v1/auth", authRouter); // Authentication routes
+app.use("/api/v1/users", userRouter); // User management routes
+app.use("/api/v1/subscriptions", subscriptionRouter); // Subscription routes
+app.use("/api/v1/workflows", workflowRouter); // Workflow/reminder routes
+
+// Error handling middleware (must be last)
+app.use(errorMiddleware);
+
+// Base route
+app.get("/", (req, res) => {
+  res.send("Welcome to the Subscription Tracker API!");
+});
+
+// Start server and connect to database
+app.listen(PORT, async () => {
+  console.log(
+    `Subscription Tracker API is running on http://localhost:${PORT}`
+  );
+
+  await connectToDatabase();
+});
+
+export default app;
