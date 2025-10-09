@@ -1,6 +1,7 @@
 // Essential imports
 import express from "express";
 import cookieParser from "cookie-parser"; // Cookie parsing middleware
+import cors from "cors"; // CORS middleware
 
 // Environment configuration
 import { PORT } from "./config/env.js";
@@ -19,6 +20,16 @@ import arcjetMiddleware from "./middlewares/arcjet.middleware.js";
 // Initialize express application
 const app = express();
 
+// CORS Configuration
+app.use(
+  cors({
+    origin: "http://localhost:5173", // React app's URL
+    credentials: true, // Allow credentials (cookies, authorization headers, etc)
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"], // Allowed methods
+    allowedHeaders: ["Content-Type", "Authorization"], // Allowed headers
+  })
+);
+
 // Middleware Setup
 app.use(express.json()); // Parse JSON request bodies
 app.use(express.urlencoded({ extended: false })); // Parse URL-encoded bodies
@@ -28,10 +39,10 @@ app.use(cookieParser()); // Parse cookies
 app.use(arcjetMiddleware); // Rate limiting and bot protection
 
 // Route Registration (API Endpoints)
-app.use("/api/v1/auth", authRouter); // Authentication routes
-app.use("/api/v1/users", userRouter); // User management routes
-app.use("/api/v1/subscriptions", subscriptionRouter); // Subscription routes
-app.use("/api/v1/workflows", workflowRouter); // Workflow/reminder routes
+app.use("/auth", authRouter); // Authentication routes
+app.use("/users", userRouter); // User management routes
+app.use("/subscriptions", subscriptionRouter); // Subscription routes
+app.use("/workflows", workflowRouter); // Workflow/reminder routes
 
 // Error handling middleware (must be last)
 app.use(errorMiddleware);
