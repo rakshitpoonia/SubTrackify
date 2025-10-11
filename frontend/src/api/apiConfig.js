@@ -2,7 +2,7 @@ import axios from "axios";
 
 // Create axios instance
 const api = axios.create({
-  baseURL: "http://localhost:5000",
+  baseURL: "http://localhost:5500",
   headers: {
     "Content-Type": "application/json",
   },
@@ -32,14 +32,20 @@ api.interceptors.response.use(
     const originalRequest = error.config;
 
     // Handle 401 Unauthorized errors (token expired)
+    // But don't redirect if it's a sign-in or sign-up attempt
     if (error.response?.status === 401 && !originalRequest._retry) {
-      originalRequest._retry = true;
+      const isAuthEndpoint = originalRequest.url?.includes('/auth/sign-in') || 
+                            originalRequest.url?.includes('/auth/sign-up');
+      
+      if (!isAuthEndpoint) {
+        originalRequest._retry = true;
 
-      // Clear stored token
-      localStorage.removeItem("token");
+        // Clear stored token
+        localStorage.removeItem("token");
 
-      // Redirect to login or handle token refresh here
-      window.location.href = "/sign-in";
+        // Redirect to login or handle token refresh here
+        window.location.href = "/sign-in";
+      }
     }
 
     return Promise.reject(error);

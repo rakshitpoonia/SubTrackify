@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import api from "../api/apiConfig";
 import { setAuthToken } from "../utils/auth";
 import Spinner from "../components/Spinner";
+import logoImage from "../assets/logo.png";
 
 const SignUp = () => {
   const [formData, setFormData] = useState({
@@ -42,7 +43,7 @@ const SignUp = () => {
 
         // Redirect to home after a brief delay to show success message
         setTimeout(() => {
-          navigate("/home");
+          navigate("/");
         }, 1500);
       }
     } catch (err) {
@@ -93,7 +94,7 @@ const SignUp = () => {
           <div className="w-full max-w-md mx-auto lg:mx-0">
             <div className="mb-8">
               {/* Add your logo image source in the src attribute */}
-              <img alt="SubTrackify" className="h-8 w-auto sm:h-10" />
+              <img alt="SubTrackify" src={logoImage} className="h-12 w-auto sm:h-30" />
               <h1 className="mt-6 text-xl font-bold tracking-tight text-white sm:mt-8 sm:text-4xl">
                 Welcome to <span className="text-indigo-400">SubTrackify</span>
               </h1>
@@ -184,7 +185,7 @@ const SignUp = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="flex w-full items-center justify-center gap-2 rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex w-full items-center justify-center gap-2 rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed hover:cursor-pointer"
                 >
                   {isLoading ? (
                     <>
