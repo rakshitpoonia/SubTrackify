@@ -5,6 +5,7 @@ import api from "../api/apiConfig";
 import { setAuthToken } from "../utils/auth";
 import Spinner from "../components/Spinner";
 import logoImage from "../assets/logo.png";
+import Footer from "../components/Footer";
 
 const SignUp = () => {
   const [formData, setFormData] = useState({
@@ -322,6 +323,7 @@ const SignUp = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

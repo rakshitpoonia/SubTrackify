@@ -5,6 +5,7 @@ import api from "../api/apiConfig";
 import { setAuthToken } from "../utils/auth";
 import Spinner from "../components/Spinner";
 import logoImage from "../assets/logo.png";
+import Footer from "../components/Footer";
 
 const SignIn = () => {  
 
@@ -203,6 +204,7 @@ const SignIn = () => {
           </div>
         </div>
       </div>
+       <Footer/>         
     </>
   );
 };
