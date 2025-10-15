@@ -8,6 +8,7 @@ import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import Home from "./pages/Home";
 import Settings from "./pages/Settings"
+import Subscriptions from "./pages/Subscriptions"
 
 function App() {
   const [authenticated, setAuthenticated] = useState(false);
@@ -57,6 +58,7 @@ function App() {
       <Route path="/" element={authenticated ? <Home /> : <Navigate to="/sign-in" replace />} />
       <Route path="/settings" element={authenticated ? <Settings /> : <Navigate to="/sign-in" replace />} />
       <Route path="*" element={<Navigate to={authenticated ? "/" : "/sign-in"} replace />} />
+      <Route path="add-subscription" element={authenticated ? <Subscriptions/> :  <Navigate to="/sign-in" replace />} />
     </Routes> 
   );
 }
