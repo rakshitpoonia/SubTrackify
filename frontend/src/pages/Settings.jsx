@@ -7,7 +7,6 @@ import { getUserFromToken, clearAuthToken } from "../utils/auth";
 const Settings = () => {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = useState(false);
-  const [userId, setUserId] = useState(null);
   const [error, setError] = useState(null);
 
   // Fetch user on mount
