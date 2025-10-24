@@ -49,6 +49,13 @@ const Subscriptions = () => {
     
     if (!form.startDate) {
       errors.startDate = "Start date is required";
+    } else {
+      // Validate start date is in the past
+      const startDate = new Date(form.startDate);
+      const now = new Date();
+      if (startDate > now) {
+        errors.startDate = "Start date must be in the past";
+      }
     }
     
     return errors;
@@ -70,8 +77,28 @@ const Subscriptions = () => {
     }
 
     try {
+      // Prepare form data with proper types
+      const formData = {
+        ...form,
+        price: parseFloat(form.price), // Convert price to number
+        startDate: new Date(form.startDate) // Ensure startDate is a Date object
+      };
+      
+      // Validate conversions
+      if (isNaN(formData.price)) {
+        setError("Please enter a valid price");
+        setLoading(false);
+        return;
+      }
+      
+      if (isNaN(formData.startDate.getTime())) {
+        setError("Please enter a valid start date");
+        setLoading(false);
+        return;
+      }
+      
       // API call
-      const response = await api.post("/subscriptions", form);
+      const response = await api.post("/subscriptions", formData);
 
       // Show success message
       setSuccess("Subscription added successfully!");

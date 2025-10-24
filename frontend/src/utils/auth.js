@@ -1,6 +1,5 @@
-import api from '../api/apiConfig';
+import api from "../api/apiConfig";
 import { jwtDecode } from "jwt-decode";
-
 
 // Auth utility functions for token management
 
@@ -10,12 +9,12 @@ export const setAuthToken = (token) => {
     localStorage.setItem("token", token);
     api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     // Dispatch custom event to notify components of auth state change
-    window.dispatchEvent(new Event('authStateChanged'));
+    window.dispatchEvent(new Event("authStateChanged"));
   } else {
     localStorage.removeItem("token");
     delete api.defaults.headers.common["Authorization"];
     // Dispatch custom event to notify components of auth state change
-    window.dispatchEvent(new Event('authStateChanged'));
+    window.dispatchEvent(new Event("authStateChanged"));
   }
 };
 
@@ -27,7 +26,7 @@ export const clearAuthToken = () => {
   localStorage.removeItem("token");
   delete api.defaults.headers.common["Authorization"];
   // Dispatch custom event to notify components of auth state change
-  window.dispatchEvent(new Event('authStateChanged'));
+  window.dispatchEvent(new Event("authStateChanged"));
 };
 
 // Decode token (extract user data)

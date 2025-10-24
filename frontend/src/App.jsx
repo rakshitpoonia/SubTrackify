@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { isAuthenticated } from "./utils/auth";
 import Spinner from "./components/Spinner";
+import { UserProvider } from "./context/UserContext";
 
 // Import Pages
 import SignIn from "./pages/SignIn";
@@ -51,15 +52,17 @@ function App() {
   }
 
   return (
-    <Routes>
-      {/* Route Protection */}
-      <Route path="/sign-in" element={authenticated ? <Navigate to="/" replace /> : <SignIn />} />  
-      <Route path="/sign-up" element={authenticated ? <Navigate to="/" replace /> : <SignUp />} />
-      <Route path="/" element={authenticated ? <Home /> : <Navigate to="/sign-in" replace />} />
-      <Route path="/settings" element={authenticated ? <Settings /> : <Navigate to="/sign-in" replace />} />
-      <Route path="*" element={<Navigate to={authenticated ? "/" : "/sign-in"} replace />} />
-      <Route path="add-subscription" element={authenticated ? <Subscriptions/> :  <Navigate to="/sign-in" replace />} />
-    </Routes> 
+    <UserProvider>
+      <Routes>
+        {/* Route Protection */}
+        <Route path="/sign-in" element={authenticated ? <Navigate to="/" replace /> : <SignIn />} />  
+        <Route path="/sign-up" element={authenticated ? <Navigate to="/" replace /> : <SignUp />} />
+        <Route path="/" element={authenticated ? <Home /> : <Navigate to="/sign-in" replace />} />
+        <Route path="/settings" element={authenticated ? <Settings /> : <Navigate to="/sign-in" replace />} />
+        <Route path="*" element={<Navigate to={authenticated ? "/" : "/sign-in"} replace />} />
+        <Route path="add-subscription" element={authenticated ? <Subscriptions/> :  <Navigate to="/sign-in" replace />} />
+      </Routes>
+    </UserProvider>
   );
 }
 

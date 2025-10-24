@@ -2,53 +2,29 @@ import { useState, useEffect } from "react";
 import Layout from "../components/Layout";
 import Spinner from "../components/Spinner";
 import api from "../api/apiConfig";
-import { getUserFromToken, clearAuthToken } from "../utils/auth";
+import { clearAuthToken } from "../utils/auth";
+import { useUser } from "../context/UserContext";
 
 const Settings = () => {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Fetch user on mount
-  const fetchUser = async () => {
-    try {
-      setLoading(true);
-      setError(null);
+  const { user, userId, isInitialized } = useUser();
 
-      const decoded = getUserFromToken();
-      if (!decoded || !(decoded.id || decoded.userId)) {
-        throw new Error("Invalid or expired token. Please sign in again.");
-      }
-
-      const id = decoded.id || decoded.userId;
-      setUserId(id);
-
-      const res = await api.get(`/users/${id}`);
+  // populate form once user is available from context
+  useEffect(() => {
+    if (isInitialized && user) {
       setForm({
-        name: res.data.data.name || "",
-        email: res.data.data.email || "",
+        name: user.name || "",
+        email: user.email || "",
         password: "",
       });
-    } catch (e) {
-      console.error("Error fetching user:", e);
-      if (e.response) {
-        if (e.response.status === 401) {
-          setError("Session expired. Please sign in again.");
-          clearAuthToken();
-        } else {
-          setError(e.response.data?.message || "Failed to fetch user data.");
-        }
-      } else {
-        setError(e.message || "Unexpected error occurred.");
-      }
-    } finally {
-      setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchUser();
-  }, []);
+    if (isInitialized && !user) {
+      setError("Please sign in to edit your profile.");
+    }
+  }, [isInitialized, user]);
 
   const onChange = (e) => {
     const { name, value } = e.target;
@@ -131,7 +107,9 @@ const Settings = () => {
           ) : (
             <form onSubmit={onSubmit} className="space-y-6 md:space-y-8">
               {error && (
-                <p className="text-red-500 text-sm text-center break-words">{error}</p>
+                <p className="text-red-500 text-sm text-center break-words">
+                  {error}
+                </p>
               )}
 
               {/* Name */}
