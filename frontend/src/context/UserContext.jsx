@@ -23,7 +23,6 @@ export const UserProvider = ({ children }) => {
   const [isInitialized, setIsInitialized] = useState(false);
 
   const isFetchingRef = useRef(false);
-
   const fetchUser = async () => {
     // prevent concurrent fetches
     if (isFetchingRef.current) return;
@@ -83,6 +82,32 @@ export const UserProvider = ({ children }) => {
       setIsInitialized(true);
     }
   };
+
+  // keep ref to fetchUser so event handler always calls latest
+  const fetchUserRef = useRef(fetchUser);
+  fetchUserRef.current = fetchUser;
+
+  // Listen for global auth state changes (setAuthToken / clearAuthToken dispatch this)
+  useEffect(() => {
+    const handleAuthChange = () => {
+      // if logged out, clear user; if logged in, refetch
+      if (!isAuthenticated()) {
+        // user signed out
+        setUser(null);
+        setError(null);
+        setLoading(false);
+        setIsInitialized(true);
+      } else {
+        // user signed in - refetch profile
+        // call latest fetchUser via ref to avoid stale closures
+        fetchUserRef.current();
+      }
+    };
+
+    window.addEventListener("authStateChanged", handleAuthChange);
+    return () =>
+      window.removeEventListener("authStateChanged", handleAuthChange);
+  }, []);
 
   const refreshUser = () => {
     setLoading(true);
