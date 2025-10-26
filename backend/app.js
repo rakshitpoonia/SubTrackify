@@ -6,6 +6,8 @@ import cors from "cors"; // CORS middleware
 // Environment configuration
 import { PORT } from "./config/env.js";
 
+//Note: deleted insignificant files
+
 // Route imports
 import userRouter from "./routes/user.routes.js";
 import authRouter from "./routes/auth.routes.js";
