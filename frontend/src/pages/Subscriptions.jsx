@@ -105,9 +105,6 @@ const Subscriptions = () => {
       // Show success message
       setSuccess("Subscription added successfully!");
 
-      // Scroll to top of form to show success message
-      window.scrollTo({ top: 0, behavior: "smooth" });
-
       // Reset form after successful submission
       setForm({
         name: "",
@@ -140,6 +137,8 @@ const Subscriptions = () => {
       }
     } finally {
       setLoading(false);
+      // Scroll to top of form to show message
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 

@@ -103,7 +103,7 @@ const SubscriptionCard = ({
       className={`relative rounded-xl border-2 ${styles.container} p-6 transition-colors cursor-pointer ${className}`}
       onClick={onClick}
     >
-      {/* Delete button top-right (optional) */}
+      {/* Delete button top-right */}
       {onDelete && (
         <div>
           <button

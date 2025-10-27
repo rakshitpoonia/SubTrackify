@@ -1,21 +1,21 @@
-import React from 'react';
-import { Github, Linkedin, Globe } from 'lucide-react';
+import React from "react";
+import { Github, Linkedin, Globe } from "lucide-react";
 
 const Footer = () => {
   const socialLinks = [
     {
-      name: 'GitHub',
-      href: 'https://github.com/yourusername',
+      name: "GitHub",
+      href: "https://github.com/rakshitpoonia",
       icon: Github,
     },
     {
-      name: 'LinkedIn',
-      href: 'https://linkedin.com/in/yourusername',
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/in/rakshit-poonia/",
       icon: Linkedin,
     },
     {
-      name: 'Portfolio',
-      href: 'https://yourportfolio.com',
+      name: "Portfolio",
+      href: "#",
       icon: Globe,
     },
   ];
@@ -29,7 +29,7 @@ const Footer = () => {
             <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Connect With Me!
             </h2>
-            
+
             {/* Social Icons */}
             <div className="flex items-center space-x-6">
               {socialLinks.map((social) => {
