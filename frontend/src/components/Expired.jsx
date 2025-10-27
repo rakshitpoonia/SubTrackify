@@ -1,7 +1,8 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import SubscriptionCard from "./SubscriptionCard";
 import Spinner from "./Spinner";
 import { useSubs } from "../context/SubContext";
+import SubModal from "./SubModal";
 
 const Expired = () => {
   const {
@@ -20,6 +21,9 @@ const Expired = () => {
       return sub.status === "expired" || renewalDate < now;
     });
   }, [subscriptions]);
+
+  const [selected, setSelected] = useState(null);
+  const [isModalOpen, setModalOpen] = useState(false);
 
   if (loading && !isAnyDeleting()) {
     return (
@@ -53,7 +57,8 @@ const Expired = () => {
               subscription={subscription}
               status="expired"
               onClick={() => {
-                console.log("Clicked expired subscription:", subscription);
+                setSelected(subscription);
+                setModalOpen(true);
               }}
               onDelete={async (id) => {
                 try {
@@ -70,6 +75,12 @@ const Expired = () => {
             No expired subscriptions found
           </div>
         )}
+        <SubModal
+          subscription={selected}
+          isOpen={isModalOpen}
+          onClose={() => setModalOpen(false)}
+          loading={false}
+        />
       </div>
     </div>
   );

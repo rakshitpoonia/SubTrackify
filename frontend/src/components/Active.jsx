@@ -1,7 +1,8 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Spinner from "../components/Spinner";
 import SubscriptionCard from "../components/SubscriptionCard";
 import { useSubs } from "../context/SubContext";
+import SubModal from "./SubModal";
 
 const Active = () => {
   const {
@@ -12,6 +13,8 @@ const Active = () => {
     isDeleting,
     isAnyDeleting,
   } = useSubs();
+  const [selected, setSelected] = useState(null);
+  const [isModalOpen, setModalOpen] = useState(false);
 
   const activeSubscriptions = useMemo(() => {
     const now = new Date();
@@ -53,7 +56,8 @@ const Active = () => {
               subscription={subscription}
               status="active"
               onClick={() => {
-                console.log("Clicked subscription:", subscription);
+                setSelected(subscription);
+                setModalOpen(true);
               }}
               onDelete={async (id) => {
                 try {
@@ -70,6 +74,12 @@ const Active = () => {
             No active subscriptions found
           </div>
         )}
+        <SubModal
+          subscription={selected}
+          isOpen={isModalOpen}
+          onClose={() => setModalOpen(false)}
+          loading={false}
+        />
       </div>
     </div>
   );

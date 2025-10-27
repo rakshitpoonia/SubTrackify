@@ -1,7 +1,8 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import SubscriptionCard from "./SubscriptionCard";
 import Spinner from "./Spinner";
 import { useSubs } from "../context/SubContext";
+import SubModal from "./SubModal";
 
 const UpcomingRenewals = () => {
   const {
@@ -29,6 +30,9 @@ const UpcomingRenewals = () => {
       })
       .sort((a, b) => new Date(a.renewalDate) - new Date(b.renewalDate));
   }, [subscriptions]);
+
+  const [selected, setSelected] = useState(null);
+  const [isModalOpen, setModalOpen] = useState(false);
 
   if (loading && !isAnyDeleting()) {
     return (
@@ -60,7 +64,8 @@ const UpcomingRenewals = () => {
               subscription={subscription}
               status="upcoming"
               onClick={() => {
-                console.log("Clicked upcoming renewal:", subscription);
+                setSelected(subscription);
+                setModalOpen(true);
               }}
               onDelete={async (id) => {
                 try {
@@ -77,6 +82,12 @@ const UpcomingRenewals = () => {
             No upcoming renewals found
           </div>
         )}
+        <SubModal
+          subscription={selected}
+          isOpen={isModalOpen}
+          onClose={() => setModalOpen(false)}
+          loading={false}
+        />
       </div>
     </div>
   );
