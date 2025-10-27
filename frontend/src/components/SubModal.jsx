@@ -32,7 +32,25 @@ const formatDate = (d) => {
   if (!d) return "—";
   try {
     const dt = new Date(d);
-    return dt.toLocaleDateString();
+    if (Number.isNaN(dt.getTime())) return "—";
+    const day = dt.getDate();
+    const monthNames = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
+    const month = monthNames[dt.getMonth()];
+    const year = dt.getFullYear();
+    return `${day} ${month}, ${year}`;
   } catch (e) {
     return String(d);
   }

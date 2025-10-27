@@ -22,11 +22,11 @@ const Footer = () => {
 
   return (
     <footer className="bg-gray-900 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <div className="flex flex-col items-center justify-center space-y-6 rounded-2xl border-2 border-white/20 bg-gray-900 px-6 py-8 sm:px-8 sm:py-10">
           {/* Connect With Me Section */}
           <div className="flex flex-col items-center space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
               Connect With Me!
             </h2>
 
@@ -40,10 +40,10 @@ const Footer = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white/20 text-white transition-all hover:border-indigo-400 hover:bg-white/5 hover:text-indigo-400 sm:h-12 sm:w-12"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white/20 text-white transition-all hover:border-indigo-400 hover:bg-white/5 hover:text-indigo-400 sm:h-10 sm:w-10"
                     aria-label={social.name}
                   >
-                    <Icon className="h-5 w-5 sm:h-5 sm:w-5" />
+                    <Icon className="h-3 w-3 sm:h-4 sm:w-4" />
                   </a>
                 );
               })}
@@ -52,7 +52,7 @@ const Footer = () => {
 
           {/* Developer Credit */}
           <div className="text-center">
-            <p className="text-lg font-medium text-gray-300 sm:text-xl">
+            <p className="text-base font-medium text-gray-300 sm:text-lg">
               Developed by Rakshit Poonia
             </p>
           </div>
