@@ -75,6 +75,7 @@ export const getUserSubscriptions = async (req, res, next) => {
  * PATCH /api/v1/subscriptions/:id
  * Requires authentication
  */
+/*
 export const updateSubscription = async (req, res, next) => {
   try {
     // First find the subscription to check ownership
@@ -203,6 +204,7 @@ export const updateSubscription = async (req, res, next) => {
     next(error);
   }
 };
+*/
 
 export const deleteSubscription = async (req, res, next) => {
   try {

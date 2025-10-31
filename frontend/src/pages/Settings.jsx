@@ -9,6 +9,8 @@ const Settings = () => {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const { user, userId, isInitialized } = useUser();
 
@@ -58,10 +60,7 @@ const Settings = () => {
   };
 
   const onDelete = async () => {
-    const ok = confirm("Are you sure you want to delete your account?");
-    if (!ok) return;
-
-    setLoading(true);
+    setIsDeleting(true);
     setError(null);
 
     try {
@@ -78,10 +77,10 @@ const Settings = () => {
         setError(e.message || "Unexpected error occurred.");
       }
     } finally {
-      setLoading(false);
+      setIsDeleting(false);
+      setShowDeleteConfirm(false);
     }
   };
-
   return (
     <Layout showHeader={false} showFooter={false}>
       <div className="mx-auto max-w-4xl px-6 py-10 md:py-14">
@@ -180,13 +179,51 @@ const Settings = () => {
 
                 <button
                   type="button"
-                  onClick={onDelete}
+                  onClick={() => setShowDeleteConfirm(true)}
                   className="rounded-md border border-white/70 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 transition-colors hover:cursor-pointer"
                 >
                   Delete Account
                 </button>
               </div>
             </form>
+          )}
+
+          {/* Delete confirmation modal */}
+          {showDeleteConfirm && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center px-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="absolute inset-0 bg-black/50" />
+              <div className="relative z-10 max-w-sm w-full bg-slate-900 border border-slate-700 rounded-lg p-4">
+                <h4 className="text-white font-semibold mb-2">
+                  Confirm account deletion
+                </h4>
+                <p className="text-sm text-gray-300 mb-4">
+                  Are you sure you want to delete your account? This action is
+                  permanent and cannot be undone. All your subscriptions and
+                  data will be permanently removed.
+                </p>
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowDeleteConfirm(false)}
+                    className="px-3 py-1 rounded bg-slate-800 border border-slate-700 text-sm text-gray-300 hover:bg-slate-800/90 cursor-pointer"
+                    disabled={isDeleting}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onDelete}
+                    className="px-3 py-1 rounded bg-red-600 text-sm text-white hover:bg-red-700 disabled:opacity-60 cursor-pointer"
+                    disabled={isDeleting}
+                  >
+                    {isDeleting ? <Spinner size="sm" /> : "Delete Account"}
+                  </button>
+                </div>
+              </div>
+            </div>
           )}
 
           <div

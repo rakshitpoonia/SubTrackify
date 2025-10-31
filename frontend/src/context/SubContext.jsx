@@ -95,13 +95,21 @@ export const SubProvider = ({ children }) => {
   };
 
   // update subscription
+  /*
   const updateSub = async (id, payload) => {
+    console.log("updateSub called with:", { id, payload });
     setError(null);
     setLoading(true);
     try {
+      console.log("Making PUT request to:", `/subscriptions/${id}`);
+      console.log("Request payload:", payload);
+
       const res = await api.put(`/subscriptions/${id}`, payload);
+      console.log("Update response:", res.data);
+
       const updated = res.data?.data;
       if (updated) {
+        console.log("Updating local subscription:", updated);
         setSubscriptions((prev) =>
           prev.map((s) => (s._id === id || s.id === id ? updated : s))
         );
@@ -109,6 +117,48 @@ export const SubProvider = ({ children }) => {
       return res.data;
     } catch (e) {
       console.error("Error updating subscription:", e);
+      console.error("Error details:", {
+        status: e.response?.status,
+        statusText: e.response?.statusText,
+        data: e.response?.data,
+        headers: e.response?.headers,
+      });
+      const msg = e.response?.data?.message || "Failed to update subscription";
+      setError(msg);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  */
+  const updateSub = async (id, payload) => {
+    console.log("updateSub called with:", { id, payload });
+    setError(null);
+    setLoading(true);
+    try {
+      console.log("Making PUT request to:", `/subscriptions/${id}`);
+      console.log("Request payload:", payload);
+
+      const res = await api.put(`/subscriptions/${id}`, payload);
+      console.log("Update response:", res.data);
+
+      const updated = res.data?.data;
+      if (updated) {
+        console.log("Updating local subscription:", updated);
+        setSubscriptions((prev) =>
+          prev.map((s) => (s._id === id || s.id === id ? updated : s))
+        );
+      }
+      return res.data;
+    } catch (e) {
+      console.error("Error updating subscription:", e);
+      console.error("Error details:", {
+        status: e.response?.status,
+        statusText: e.response?.statusText,
+        data: e.response?.data,
+        headers: e.response?.headers,
+      });
       const msg = e.response?.data?.message || "Failed to update subscription";
       setError(msg);
       throw e;

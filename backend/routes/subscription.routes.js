@@ -3,7 +3,6 @@ import authorize from "../middlewares/auth.middleware.js";
 import {
   createSubscription,
   getUserSubscriptions,
-  updateSubscription,
   deleteSubscription,
 } from "../controllers/subscription.controller.js";
 
@@ -11,7 +10,7 @@ const subscriptionRouter = Router();
 
 subscriptionRouter.post("/", authorize, createSubscription);
 
-subscriptionRouter.put("/:id", authorize, updateSubscription);
+//subscriptionRouter.put("/:id", authorize, updateSubscription);
 
 subscriptionRouter.delete("/:id", authorize, deleteSubscription);
 

@@ -133,18 +133,6 @@ const SubModal = ({ subscription, isOpen, onClose, loading = false }) => {
             </div>
           )}
         </div>
-
-        <div className="px-4 py-3 border-t border-slate-800 flex justify-center">
-          <button
-            type="button"
-            onClick={() => {
-              console.log("Update Button Clicked");
-            }}
-            className="px-3 py-1 rounded bg-slate-800 text-sm text-gray-300 hover:bg-slate-800/90 cursor-pointer"
-          >
-            Update Details
-          </button>
-        </div>
       </div>
     </div>
   );
