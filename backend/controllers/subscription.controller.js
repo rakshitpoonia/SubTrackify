@@ -16,23 +16,47 @@ export const createSubscription = async (req, res, next) => {
 
     // Set up reminder workflow for the subscription
     // This is for email notifications
-    const { workflowRunId } = await workflowClient.trigger({
-      url: `${SERVER_URL}/workflows/subscription/reminder`,
-      body: {
-        subscriptionId: subscription.id,
-      },
-      headers: {
-        "content-type": "application/json",
-      },
-      retries: 0,
-    });
+    let workflowRunId = null;
+    
+    if (!SERVER_URL) {
+      console.error("SERVER_URL is not set! Workflow cannot be triggered.");
+      // Continue without workflow - subscription is still created
+    } else {
+      try {
+        const workflowUrl = `${SERVER_URL}/workflows/subscription/reminder`;
+        console.log(`Triggering workflow for subscription ${subscription.id} at ${workflowUrl}`);
+        
+        const result = await workflowClient.trigger({
+          url: workflowUrl,
+          body: {
+            subscriptionId: subscription.id,
+          },
+          headers: {
+            "content-type": "application/json",
+          },
+          retries: 0,
+        });
+
+        workflowRunId = result.workflowRunId;
+        console.log(`Workflow triggered successfully. Run ID: ${workflowRunId}`);
+      } catch (workflowError) {
+        // Log workflow error but don't fail subscription creation
+        console.error("Failed to trigger workflow:", workflowError);
+        console.error("Workflow error details:", {
+          message: workflowError.message,
+          stack: workflowError.stack,
+          SERVER_URL: SERVER_URL,
+        });
+        // Continue - subscription is created even if workflow fails
+      }
+    }
 
     // Send successful response with created subscription
     res.status(201).json({
       success: true,
       data: {
         subscription,
-        workflowRunId, // ID for tracking reminder workflow
+        ...(workflowRunId && { workflowRunId }), // Only include if workflow was triggered
       },
     });
   } catch (e) {

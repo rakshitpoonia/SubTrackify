@@ -8,10 +8,21 @@ import { sendReminderEmail } from "../utils/send-email.js";
 const REMINDERS = [7, 5, 2, 1];
 
 export const sendReminders = serve(async (context) => {
+  console.log("Workflow triggered - sendReminders");
   const { subscriptionId } = context.requestPayload;
+  console.log(`Processing reminder workflow for subscription: ${subscriptionId}`);
+  
   const subscription = await fetchSubscription(context, subscriptionId);
 
-  if (!subscription || subscription.status !== "active") return;
+  if (!subscription) {
+    console.log(`Subscription ${subscriptionId} not found. Stopping workflow.`);
+    return;
+  }
+
+  if (subscription.status !== "active") {
+    console.log(`Subscription ${subscriptionId} is not active (status: ${subscription.status}). Stopping workflow.`);
+    return;
+  }
 
   const renewalDate = dayjs(subscription.renewalDate);
 
@@ -56,12 +67,19 @@ const sleepUntilReminder = async (context, label, date) => {
 
 const triggerReminder = async (context, label, subscription) => {
   return await context.run(label, async () => {
-    console.log(`Triggering ${label} reminder`);
+    console.log(`Triggering ${label} reminder for subscription: ${subscription.name}`);
+    console.log(`Sending email to: ${subscription.user.email}`);
 
-    await sendReminderEmail({
-      to: subscription.user.email,
-      type: label,
-      subscription,
-    });
+    try {
+      await sendReminderEmail({
+        to: subscription.user.email,
+        type: label,
+        subscription,
+      });
+      console.log(`Successfully sent ${label} reminder email`);
+    } catch (emailError) {
+      console.error(`Failed to send ${label} reminder email:`, emailError);
+      throw emailError; // Re-throw to let workflow know it failed
+    }
   });
 };

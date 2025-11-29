@@ -36,12 +36,16 @@ if (NODE_ENV !== "production") {
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps or curl requests)
+      // Allow requests with no origin (like mobile apps, curl requests, or Upstash webhooks)
       if (!origin) return callback(null, true);
       
       if (allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
+        // In production, log blocked origins for debugging
+        if (NODE_ENV === "production") {
+          console.log(`CORS blocked origin: ${origin}`);
+        }
         callback(new Error("Not allowed by CORS"));
       }
     },
@@ -56,14 +60,17 @@ app.use(express.json()); // Parse JSON request bodies
 app.use(express.urlencoded({ extended: false })); // Parse URL-encoded bodies
 app.use(cookieParser()); // Parse cookies
 
-// placed at top to protect all routes
+// Route Registration (API Endpoints)
+// Workflow routes must be registered BEFORE arcjet middleware to allow Upstash webhooks
+app.use("/workflows", workflowRouter); // Workflow/reminder routes (no auth/arcjet protection)
+
+// placed after workflow routes to protect all other routes
 app.use(arcjetMiddleware); // Rate limiting and bot protection
 
-// Route Registration (API Endpoints)
+// Protected routes
 app.use("/auth", authRouter); // Authentication routes
 app.use("/users", userRouter); // User management routes
 app.use("/subscriptions", subscriptionRouter); // Subscription routes
-app.use("/workflows", workflowRouter); // Workflow/reminder routes
 
 // Error handling middleware (must be last)
 app.use(errorMiddleware);
