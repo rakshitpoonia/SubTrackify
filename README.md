@@ -9,7 +9,7 @@
 
 **A full-stack subscription tracker to manage your recurring payments effortlessly**
 
-[Live Demo](#) • [Report Bug](#) • [Request Feature](#)
+[Live Demo]
 
 </div>
 
@@ -212,7 +212,7 @@ Ensure you have the following installed:
 
    # JWT Authentication
    JWT_SECRET=your_super_secret_jwt_key_here
-   JWT_EXPIRES_IN=7d
+   JWT_EXPIRES_IN=1d
 
    # Arcjet Security (Sign up at https://arcjet.com)
    ARCJET_KEY=your_arcjet_api_key
@@ -666,12 +666,6 @@ Contributions are welcome! Here's how you can help:
 - Add comments for complex logic
 - Test your changes thoroughly
 - Update documentation as needed
-
----
-
-## 📄 License
-
-This project is open source and available for personal and commercial use. For specific licensing terms, please contact the project maintainer.
 
 ---
 
