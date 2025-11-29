@@ -4,7 +4,6 @@ import { SERVER_URL } from "../config/env.js";
 
 /**
  * Create a new subscription
- * POST /api/v1/subscriptions
  * Requires authentication
  */
 export const createSubscription = async (req, res, next) => {
@@ -18,7 +17,7 @@ export const createSubscription = async (req, res, next) => {
     // Set up reminder workflow for the subscription
     // This is for email notifications
     const { workflowRunId } = await workflowClient.trigger({
-      url: `${SERVER_URL}/api/v1/workflows/subscription/reminder`,
+      url: `${SERVER_URL}/workflows/subscription/reminder`,
       body: {
         subscriptionId: subscription.id,
       },
@@ -44,7 +43,6 @@ export const createSubscription = async (req, res, next) => {
 
 /**
  * Get all subscriptions for a specific user
- * GET /api/v1/subscriptions/user/:id
  * Requires authentication
  */
 export const getUserSubscriptions = async (req, res, next) => {
@@ -72,7 +70,6 @@ export const getUserSubscriptions = async (req, res, next) => {
 
 /**
  * Update an existing subscription
- * PATCH /api/v1/subscriptions/:id
  * Requires authentication
  */
 /*

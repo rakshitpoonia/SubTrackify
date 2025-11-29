@@ -225,7 +225,7 @@ const Insights = () => {
 
           <div className="p-4 rounded-lg border border-slate-800 bg-yellow-950/10">
             <h4 className="text-sm text-slate-400">
-              Upcoming Renewals (≤ 7 days)
+              Upcoming Renewals (less than 7 days)
             </h4>
             <div className="text-2xl font-bold text-yellow-400">
               {fmt(upcomingSum)}

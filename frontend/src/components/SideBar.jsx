@@ -158,7 +158,8 @@ const Sidebar = () => {
         {/* Footer Info */}
         <div className="border-t border-white/10 px-6 py-4">
           <p className="text-xs text-gray-500 text-center">
-            SubTrackify v1.0.0
+            All Reminder Notifications will be sent via Email to registered
+            Gmail account
           </p>
         </div>
       </div>

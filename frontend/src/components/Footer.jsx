@@ -50,7 +50,7 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Developer Credit */}
+          {/* Rakshit Credit */}
           <div className="text-center">
             <p className="text-base font-medium text-gray-300 sm:text-lg">
               Developed by Rakshit Poonia
