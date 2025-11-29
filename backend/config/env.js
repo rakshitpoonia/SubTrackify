@@ -11,6 +11,7 @@ export const {
   PORT,
   NODE_ENV,
   SERVER_URL,
+  FRONTEND_URL,
   DB_URI,
   JWT_SECRET,
   JWT_EXPIRES_IN,

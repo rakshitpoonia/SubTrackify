@@ -1,8 +1,11 @@
 import axios from "axios";
 
+// Get API URL from environment variable, fallback to localhost for development
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5500";
+
 // Create axios instance
 const api = axios.create({
-  baseURL: "http://localhost:5500",
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },

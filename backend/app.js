@@ -4,7 +4,7 @@ import cookieParser from "cookie-parser"; // Cookie parsing middleware
 import cors from "cors"; // CORS middleware
 
 // Environment configuration
-import { PORT } from "./config/env.js";
+import { PORT, FRONTEND_URL, NODE_ENV } from "./config/env.js";
 
 //Note: deleted insignificant files
 
@@ -23,9 +23,28 @@ import arcjetMiddleware from "./middlewares/arcjet.middleware.js";
 const app = express();
 
 // CORS Configuration
+const allowedOrigins = [
+  "http://localhost:5173", // Development frontend
+  ...(FRONTEND_URL ? [FRONTEND_URL] : []), // Production frontend (optional, only if set)
+].filter(Boolean); // Remove any undefined values
+
+// Log allowed origins in development for debugging
+if (NODE_ENV !== "production") {
+  console.log("CORS Allowed Origins:", allowedOrigins);
+}
+
 app.use(
   cors({
-    origin: "http://localhost:5173", // React app's URL
+    origin: (origin, callback) => {
+      // Allow requests with no origin (like mobile apps or curl requests)
+      if (!origin) return callback(null, true);
+      
+      if (allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true, // Allow credentials (cookies, authorization headers, etc)
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"], // Allowed methods
     allowedHeaders: ["Content-Type", "Authorization"], // Allowed headers
