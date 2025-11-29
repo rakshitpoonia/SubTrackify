@@ -82,7 +82,7 @@ function App() {
             element={<Navigate to={authenticated ? "/" : "/sign-in"} replace />}
           />
           <Route
-            path="add-subscription"
+            path="/add-subscription"
             element={
               authenticated ? (
                 <Subscriptions />
