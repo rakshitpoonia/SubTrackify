@@ -11,14 +11,21 @@ const transporter = nodemailer.createTransport({
     pass: EMAIL_PASSWORD,
   },
   // Connection timeout settings (in milliseconds)
-  // Increased timeouts for cloud environments like Render where network latency can be higher
-  connectionTimeout: 60000, // 60 seconds - time to establish connection
-  socketTimeout: 60000, // 60 seconds - time to wait for server response
-  greetingTimeout: 30000, // 30 seconds - time to wait for SMTP greeting
+  // Significantly increased timeouts for cloud environments like Render
+  connectionTimeout: 90000, // 90 seconds - time to establish connection
+  socketTimeout: 90000, // 90 seconds - time to wait for server response
+  greetingTimeout: 60000, // 60 seconds - time to wait for SMTP greeting
   // Connection pool settings for better reliability
   pool: true, // Use connection pooling to reuse connections
-  maxConnections: 3, // Maximum number of connections in pool (conservative for Gmail)
-  maxMessages: 50, // Maximum number of messages per connection before closing
+  maxConnections: 2, // Reduced to avoid overwhelming Gmail
+  maxMessages: 10, // Reduced to refresh connections more often
+  // Additional settings for better reliability
+  secure: true, // Use TLS
+  requireTLS: true, // Require TLS connection
+  tls: {
+    // Don't fail on invalid certificates (sometimes needed for cloud environments)
+    rejectUnauthorized: false,
+  },
 });
 
 export default transporter;

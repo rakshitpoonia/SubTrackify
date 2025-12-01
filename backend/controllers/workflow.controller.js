@@ -78,8 +78,17 @@ const triggerReminder = async (context, label, subscription) => {
       });
       console.log(`Successfully sent ${label} reminder email`);
     } catch (emailError) {
-      console.error(`Failed to send ${label} reminder email:`, emailError);
-      throw emailError; // Re-throw to let workflow know it failed
+      // Log the error but don't fail the workflow
+      // This allows the workflow to continue even if email sending fails
+      console.error(`Failed to send ${label} reminder email after all retries:`, {
+        error: emailError.message,
+        subscriptionId: subscription._id,
+        subscriptionName: subscription.name,
+        userEmail: subscription.user.email,
+        label: label,
+      });
+      // Don't throw - allow workflow to continue to next reminder
+      // The email failure is logged but doesn't stop the workflow
     }
   });
 };
