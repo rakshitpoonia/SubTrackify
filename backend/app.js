@@ -6,7 +6,6 @@ import cors from "cors"; // CORS middleware
 // Environment configuration
 import { PORT, FRONTEND_URL, NODE_ENV } from "./config/env.js";
 
-//Note: deleted insignificant files
 
 // Route imports
 import userRouter from "./routes/user.routes.js";
@@ -35,7 +34,7 @@ if (NODE_ENV !== "production") {
 
 app.use(
   cors({
-    origin: (origin, callback) => {
+    origin: (origin, callback) => { 
       // Allow requests with no origin (like mobile apps, curl requests, or Upstash webhooks)
       if (!origin) return callback(null, true);
       

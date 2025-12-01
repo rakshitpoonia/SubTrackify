@@ -28,9 +28,21 @@ export const sendReminderEmail = async ({ to, type, subscription }) => {
     html: message,
   }
 
-  transporter.sendMail(mailOptions, (error, info) => {
-    if(error) return console.log(error, 'Error sending email');
-
-    console.log('Email sent: ' + info.response);
-  })
+  try {
+    // Use promise-based approach instead of callback for proper async/await handling
+    const info = await transporter.sendMail(mailOptions);
+    console.log('Email sent successfully:', info.messageId);
+    console.log('Response:', info.response);
+    return info;
+  } catch (error) {
+    // Log detailed error information
+    console.error('Error sending email:', {
+      code: error.code,
+      command: error.command,
+      message: error.message,
+      stack: error.stack,
+    });
+    // Re-throw error so calling code can handle it properly
+    throw new Error(`Failed to send email: ${error.message}`);
+  }
 }
