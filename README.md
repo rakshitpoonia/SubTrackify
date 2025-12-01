@@ -9,7 +9,7 @@
 
 **A full-stack subscription tracker to manage your recurring payments effortlessly**
 
-[Live Demo]
+[Live Demo](https://sub-trackify.vercel.app/)
 
 </div>
 
